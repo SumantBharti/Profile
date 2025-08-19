@@ -1,0 +1,22 @@
+def build_profile(first, last, *hobbies, **details):
+    profile = {'first_name': first, 'last_name': last}
+    
+    if hobbies:
+        profile['hobbies'] = hobbies
+        
+    if details:
+        profile.update(details)
+        
+    return profile
+
+# Example call
+user1 = build_profile('Albert', 'Einstein',
+                      'Violin', 'Physics',
+                      location='Princeton',
+                      field='Theoretical Physics')
+
+# user1 will be:
+# {'first_name': 'Albert', 'last_name': 'Einstein', 
+#  'hobbies': ('Violin', 'Physics'), 
+#  'location': 'Princeton', 'field': 'Theoretical Physics'}
+print(user1)
